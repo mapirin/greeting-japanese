@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>日本のあいさつ</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      background-color: #fff8e1;
+      font-family: 'Hiragino Sans', 'Meiryo', sans-serif;
+    }
+
+    #message {
+      font-size: 4rem;
+      font-weight: bold;
+      color: #f57f17;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    #message.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <p id="message"></p>
+
+  <script>
+    function helloWorld() {
+      const hour = new Date().toLocaleString('ja-JP', { timeZone: 'Asia/Tokyo', hour: 'numeric', hour12: false });
+      const h = parseInt(hour, 10);
+      if (h >= 5 && h < 10) return 'おはよう';
+      if (h >= 10 && h < 18) return 'こんにちは';
+      return 'こんばんは';
+    }
+
+    window.addEventListener('load', () => {
+      const message = document.getElementById('message');
+      message.textContent = helloWorld();
+      setTimeout(() => message.classList.add('visible'), 100);
+    });
+  </script>
+</body>
+</html>
